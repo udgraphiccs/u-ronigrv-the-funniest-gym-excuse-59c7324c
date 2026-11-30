@@ -116,13 +116,17 @@ function score(candidate: Candidate): number {
   points += 1;
 
   // 2. The bigger laugh: a turn the reader does not see coming, with
-  //    the payoff landing on the last few words. The turn must land in
-  //    the second half of the line, where a joke's payoff belongs. A
-  //    turn inside the last third earns an extra point.
+  //    the payoff landing on the last few words. A turn lands where it
+  //    ends, not where it begins — a multi-word turn that starts
+  //    mid-line still pays off late if its last words are the punch —
+  //    so the turn must END in the second half of the line, where a
+  //    joke's payoff belongs. A turn ending inside the last third
+  //    earns an extra point.
   const turnAt = candidate.text.lastIndexOf(candidate.turn);
-  if (turnAt >= 0 && turnAt >= candidate.text.length / 2) {
+  const turnEnd = turnAt + candidate.turn.length;
+  if (turnAt >= 0 && turnEnd >= candidate.text.length / 2) {
     points += 3;
-    if (turnAt >= (candidate.text.length * 2) / 3) {
+    if (turnEnd >= (candidate.text.length * 2) / 3) {
       points += 1;
     }
   }

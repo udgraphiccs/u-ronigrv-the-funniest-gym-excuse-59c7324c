@@ -24,9 +24,9 @@ The text is checked against the gate before it is written: 1–200
 characters, exactly one line, no leading or trailing whitespace, no
 double whitespace, ending with a full stop, no trailing newline.
 
-The winning line, one push-up and a formal complaint:
+The winning line, one snooze and a formal complaint:
 
-> Skipping the gym today — I did one push-up this morning and my arms have filed for workers' compensation.
+> I set my alarm for the gym, hit snooze once, and my bed filed a counterclaim for overtime.
 
 ---
 
